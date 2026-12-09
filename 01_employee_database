@@ -1,0 +1,181 @@
+-- ==========================================
+-- SQL PRACTICE REPOSITORY
+-- Database: Employee Management System
+-- DBMS: MySQL
+-- ==========================================
+
+-- 1. Create Database
+CREATE DATABASE EmployeeDB;
+USE EmployeeDB;
+
+-- 2. Create Department Table
+CREATE TABLE Departments (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50) NOT NULL
+);
+
+-- 3. Create Employee Table
+CREATE TABLE Employees (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50) NOT NULL,
+    salary DECIMAL(10,2),
+    dept_id INT,
+    FOREIGN KEY (dept_id)
+    REFERENCES Departments(dept_id)
+);
+
+-- 4. Insert Department Records
+INSERT INTO Departments VALUES
+(101, 'IT'),
+(102, 'HR'),
+(103, 'Finance'),
+(104, 'Sales');
+
+-- 5. Insert Employee Records
+INSERT INTO Employees VALUES
+(1, 'Amit', 45000, 101),
+(2, 'Ravi', 35000, 102),
+(3, 'Priya', 55000, 101),
+(4, 'Sneha', 40000, 103),
+(5, 'Kiran', 60000, 101),
+(6, 'Neha', 30000, 104);
+
+-- ==========================================
+-- BASIC SQL QUERIES
+-- ==========================================
+
+-- 6. Display all employees
+SELECT * FROM Employees;
+
+-- 7. Display selected columns
+SELECT emp_name, salary FROM Employees;
+
+-- 8. Employees earning above 40000
+SELECT * FROM Employees
+WHERE salary > 40000;
+
+-- 9. Sort employees by salary
+SELECT * FROM Employees
+ORDER BY salary DESC;
+
+-- 10. Display unique department IDs
+SELECT DISTINCT dept_id FROM Employees;
+
+-- ==========================================
+-- AGGREGATE FUNCTIONS
+-- ==========================================
+
+-- 11. Count total employees
+SELECT COUNT(*) AS total_employees
+FROM Employees;
+
+-- 12. Calculate average salary
+SELECT AVG(salary) AS average_salary
+FROM Employees;
+
+-- 13. Find highest salary
+SELECT MAX(salary) AS highest_salary
+FROM Employees;
+
+-- 14. Find lowest salary
+SELECT MIN(salary) AS lowest_salary
+FROM Employees;
+
+-- 15. Department-wise employee count
+SELECT dept_id, COUNT(*) AS employee_count
+FROM Employees
+GROUP BY dept_id;
+
+-- ==========================================
+-- JOINS
+-- ==========================================
+
+-- 16. INNER JOIN
+SELECT e.emp_name, d.dept_name
+FROM Employees e
+INNER JOIN Departments d
+ON e.dept_id = d.dept_id;
+
+-- 17. LEFT JOIN
+SELECT e.emp_name, d.dept_name
+FROM Employees e
+LEFT JOIN Departments d
+ON e.dept_id = d.dept_id;
+
+-- 18. RIGHT JOIN
+SELECT e.emp_name, d.dept_name
+FROM Employees e
+RIGHT JOIN Departments d
+ON e.dept_id = d.dept_id;
+
+-- ==========================================
+-- SUBQUERIES
+-- ==========================================
+
+-- 19. Employees earning above average salary
+SELECT * FROM Employees
+WHERE salary > (
+    SELECT AVG(salary) FROM Employees
+);
+
+-- 20. Find second highest salary
+SELECT MAX(salary) AS second_highest_salary
+FROM Employees
+WHERE salary < (
+    SELECT MAX(salary) FROM Employees
+);
+
+-- ==========================================
+-- DATA MANIPULATION
+-- ==========================================
+
+-- 21. Add a new employee
+INSERT INTO Employees
+VALUES (7, 'Arun', 42000, 102);
+
+-- 22. Update employee salary
+UPDATE Employees
+SET salary = 48000
+WHERE emp_id = 1;
+
+-- 23. Delete an employee
+-- Uncomment to execute:
+-- DELETE FROM Employees WHERE emp_id = 7;
+
+-- ==========================================
+-- ADVANCED SQL
+-- ==========================================
+
+-- 24. Create a view
+CREATE VIEW EmployeeDetails AS
+SELECT e.emp_id, e.emp_name, e.salary, d.dept_name
+FROM Employees e
+JOIN Departments d
+ON e.dept_id = d.dept_id;
+
+-- 25. Display the view
+SELECT * FROM EmployeeDetails;
+
+-- 26. Create an index
+CREATE INDEX idx_employee_name
+ON Employees(emp_name);
+
+-- 27. Employees with salary between 30000 and 50000
+SELECT * FROM Employees
+WHERE salary BETWEEN 30000 AND 50000;
+
+-- 28. Search employees by name
+SELECT * FROM Employees
+WHERE emp_name LIKE 'A%';
+
+-- 29. Department-wise average salary
+SELECT dept_id, AVG(salary) AS avg_salary
+FROM Employees
+GROUP BY dept_id;
+
+-- 30. Employees earning more than 40000
+-- Display names in alphabetical order
+SELECT emp_name, salary
+FROM Employees
+WHERE salary > 40000
+ORDER BY emp_name ASC;
